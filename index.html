@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Link Catering Ltd – Premium Catering in Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6EF;
+    --warm-white: #FFFDF8;
+    --spice: #C8430A;
+    --deep-spice: #8C2D06;
+    --gold: #D4A847;
+    --dark: #1A120A;
+    --mid: #4A3728;
+    --text-light: #7A6356;
+    --green: #2D5A27;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: rgba(250, 246, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 168, 71, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 900;
+    color: var(--spice);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .nav-logo span { color: var(--dark); }
+  .nav-cta {
+    background: var(--spice);
+    color: #fff;
+    border: none; border-radius: 50px;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--deep-spice); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 60px;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1555244162-803834f70033?w=800&q=80') center/cover no-repeat;
+  }
+  .hero-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(26,18,10,0.15) 0%,
+      rgba(26,18,10,0.1) 40%,
+      rgba(26,18,10,0.85) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 24px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212, 168, 71, 0.18);
+    border: 1px solid rgba(212, 168, 71, 0.5);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.75rem; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero p {
+    font-size: 1rem; color: rgba(255,255,255,0.82);
+    line-height: 1.65; max-width: 360px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .hero-btns {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--spice);
+    color: #fff; text-decoration: none;
+    border-radius: 14px; padding: 17px 28px;
+    font-size: 1rem; font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 8px 24px rgba(200, 67, 10, 0.35);
+  }
+  .btn-primary:hover { background: var(--deep-spice); transform: translateY(-2px); }
+  .btn-secondary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    color: #fff; text-decoration: none;
+    border-radius: 14px; padding: 16px 28px;
+    font-size: 1rem; font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(6px);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .hero-scroll {
+    position: absolute; bottom: 120px; right: 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.15)} }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--dark);
+    padding: 28px 24px;
+    display: flex; gap: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .stats-strip::-webkit-scrollbar { display: none; }
+  .stat-item {
+    flex: 0 0 auto; min-width: 120px;
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; color: rgba(255,255,255,0.5);
+    margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 72px 24px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 500;
+    color: var(--spice); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    background: rgba(200, 67, 10, 0.08);
+    border-radius: 4px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .lead-text {
+    font-size: 1rem; color: var(--text-light);
+    line-height: 1.7; font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  /* FOOD GRID */
+  .food-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin: 32px 0;
+  }
+  .food-card {
+    border-radius: 16px; overflow: hidden;
+    position: relative; aspect-ratio: 4/5;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+  .food-card:first-child { grid-column: 1/-1; aspect-ratio: 16/9; }
+  .food-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .food-card:hover img { transform: scale(1.05); }
+  .food-card-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px 14px 14px;
+    background: linear-gradient(to top, rgba(26,18,10,0.8), transparent);
+    color: #fff; font-size: 0.82rem; font-weight: 500;
+  }
+
+  /* WHATSAPP SECTION */
+  .wa-section {
+    background: var(--dark);
+    border-radius: 28px;
+    margin: 0 0 72px;
+    padding: 48px 28px;
+    position: relative; overflow: hidden;
+  }
+  .wa-section::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(37,211,102,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .wa-icon-wrap {
+    width: 64px; height: 64px;
+    background: #25D366;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+  }
+  .wa-icon-wrap svg { width: 36px; height: 36px; fill: #fff; }
+  .wa-section h2 { color: #fff; }
+  .wa-section .lead-text { color: rgba(255,255,255,0.6); }
+  .wa-steps {
+    display: flex; flex-direction: column; gap: 16px;
+    margin: 28px 0 32px;
+  }
+  .wa-step {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: rgba(37, 211, 102, 0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 0.9rem;
+    color: #25D366;
+  }
+  .step-text strong {
+    display: block; color: #fff;
+    font-size: 0.9rem; margin-bottom: 3px;
+  }
+  .step-text span {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .wa-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.2);
+    border-radius: 50px; padding: 8px 16px;
+    color: #25D366; font-size: 0.78rem;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+  .wa-pill::before { content: '●'; font-size: 0.5rem; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #25D366; color: #fff; text-decoration: none;
+    border-radius: 14px; padding: 17px 28px;
+    font-size: 1rem; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .btn-wa svg { width: 22px; height: 22px; fill: #fff; }
+
+  /* WHY US */
+  .why-section { background: var(--warm-white); }
+  .why-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .why-card {
+    padding: 24px;
+    background: var(--cream);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 168, 71, 0.15);
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .why-icon {
+    font-size: 1.8rem; flex-shrink: 0;
+    width: 52px; height: 52px;
+    background: rgba(200, 67, 10, 0.08);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 6px;
+  }
+  .why-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+  /* EVENTS WE CATER */
+  .events-section { padding-bottom: 0; }
+  .events-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 28px;
+  }
+  .event-chip {
+    background: var(--warm-white);
+    border: 1px solid rgba(212, 168, 71, 0.2);
+    border-radius: 12px; padding: 16px 14px;
+    text-align: center;
+  }
+  .event-chip .e-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .event-chip p { font-size: 0.82rem; color: var(--mid); font-weight: 500; }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    background: linear-gradient(135deg, var(--spice) 0%, var(--deep-spice) 100%);
+    padding: 56px 28px;
+    text-align: center;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 1;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: -16px;
+  }
+  .testimonial-section blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: #fff; line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .testimonial-author {
+    font-size: 0.82rem; color: rgba(255,255,255,0.65);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; }
+
+  /* FINAL CTA */
+  .cta-section {
+    background: var(--dark);
+    text-align: center; padding: 72px 28px 80px;
+  }
+  .cta-section h2 { color: #fff; margin-bottom: 12px; }
+  .cta-section p { color: rgba(255,255,255,0.55); font-size: 0.95rem; margin-bottom: 36px; line-height: 1.6; }
+  .cta-btns { display: flex; flex-direction: column; gap: 14px; }
+  .btn-menu {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--gold); color: var(--dark); text-decoration: none;
+    border-radius: 14px; padding: 17px 28px;
+    font-size: 1rem; font-weight: 600;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 8px 24px rgba(212, 168, 71, 0.3);
+  }
+  .btn-menu:hover { background: #c49a35; transform: translateY(-2px); }
+  .btn-outline {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; color: #fff; text-decoration: none;
+    border-radius: 14px; padding: 16px 28px;
+    font-size: 1rem; font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); }
+
+  /* FOOTER */
+  footer {
+    background: #0D0905;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); line-height: 1.7; }
+  footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
+  .footer-credit { margin-top: 20px; font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+  /* FLOATING WA */
+  .float-wa {
+    position: fixed; bottom: 24px; right: 20px; z-index: 999;
+    width: 58px; height: 58px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+    animation: waPulse 2.5s infinite;
+  }
+  .float-wa svg { width: 30px; height: 30px; fill: #fff; }
+  @keyframes waPulse {
+    0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45)}
+    50%{box-shadow:0 4px 32px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1)}
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Chef<span>Link</span></div>
+  <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20to%20enquire%20about%20your%20catering%20services." class="nav-cta" target="_blank">Chat With Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Nairobi's Premier Catering</div>
+    <h1>Food That Makes Your Event <em>Unforgettable</em></h1>
+    <p>From intimate gatherings to grand corporate events — we bring the kitchen to you, beautifully.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20to%20see%20your%20catering%20menu." class="btn-primary" target="_blank">
+        🍽️ View Catering Menu
+      </a>
+      <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20a%20free%20quote%20for%20my%20event." class="btn-secondary" target="_blank">
+        Get a Free Quote →
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Events Catered</div></div>
+  <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">WhatsApp Support</div></div>
+  <div class="stat-item"><div class="stat-num">5★</div><div class="stat-label">Client Rating</div></div>
+  <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Menu Items</div></div>
+</div>
+
+<!-- FOOD SHOWCASE -->
+<section>
+  <div class="section-tag reveal">Our Cuisine</div>
+  <h2 class="reveal reveal-delay-1">Made Fresh. <br>Served with Love.</h2>
+  <p class="lead-text reveal reveal-delay-2">Every dish is prepared by our skilled chefs using the freshest ingredients — from rich stews to elegant finger foods and everything in between.</p>
+  <div class="food-grid">
+    <div class="food-card reveal">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80" alt="Buffet spread" loading="lazy">
+      <div class="food-card-label">Grand Buffet Spreads</div>
+    </div>
+    <div class="food-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Grilled meat" loading="lazy">
+      <div class="food-card-label">Grilled & BBQ</div>
+    </div>
+    <div class="food-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1516100882582-96c3a05fe590?w=600&q=80" alt="Finger foods" loading="lazy">
+      <div class="food-card-label">Cocktail & Canapes</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP ASSISTANT -->
+<div style="padding: 0 24px;">
+  <div class="wa-section">
+    <div class="wa-pill">Available 24/7 on WhatsApp</div>
+    <div class="wa-icon-wrap">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </div>
+    <div class="section-tag" style="background:rgba(37,211,102,0.1);color:#25D366;">WhatsApp AI Assistant</div>
+    <h2 style="color:#fff;">Get Instant Quotes, <br>Anytime. Day or Night.</h2>
+    <p class="lead-text">No waiting, no back-and-forth. Our smart WhatsApp assistant helps you plan your event instantly — even at midnight.</p>
+    <div class="wa-steps">
+      <div class="wa-step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Send us a message</strong>
+          <span>Tell us your event date, type, and number of guests.</span>
+        </div>
+      </div>
+      <div class="wa-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Get an instant quote</strong>
+          <span>Our assistant calculates your quote and checks availability in seconds.</span>
+        </div>
+      </div>
+      <div class="wa-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Confirm & relax</strong>
+          <span>Book your date and let us handle everything from there.</span>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20to%20book%20catering%20for%20my%20event." class="btn-wa" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat With Our Assistant
+    </a>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="section-tag reveal">Why Choose Us</div>
+  <h2 class="reveal reveal-delay-1">Three Reasons Clients <br>Keep Coming Back</h2>
+  <div class="why-cards">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🍖</div>
+      <div>
+        <h3>Delicious, Authentic Food</h3>
+        <p>Our chefs cook with passion. From nyama choma to gourmet platters — every bite leaves a lasting impression on your guests.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">⏰</div>
+      <div>
+        <h3>Always On Time, Always Reliable</h3>
+        <p>We show up when we say we will. Your event runs smoothly because we handle setup, service, and cleanup without a fuss.</p>
+      </div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">📱</div>
+      <div>
+        <h3>Book in Minutes via WhatsApp</h3>
+        <p>No long forms, no phone queues. Message us, get your quote, confirm your date — it's that simple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section">
+  <div class="section-tag reveal">We Cater For</div>
+  <h2 class="reveal reveal-delay-1">Every Occasion, <br>Done Right.</h2>
+  <div class="events-grid reveal reveal-delay-2">
+    <div class="event-chip"><div class="e-icon">💍</div><p>Weddings</p></div>
+    <div class="event-chip"><div class="e-icon">🎂</div><p>Birthdays</p></div>
+    <div class="event-chip"><div class="e-icon">🏢</div><p>Corporate Events</p></div>
+    <div class="event-chip"><div class="e-icon">🎓</div><p>Graduations</p></div>
+    <div class="event-chip"><div class="e-icon">⛪</div><p>Church Events</p></div>
+    <div class="event-chip"><div class="e-icon">🎉</div><p>Private Parties</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="stars">★★★★★</div>
+  <div class="quote-mark">"</div>
+  <blockquote>Chef Link catered our wedding and every single guest was asking for their contacts. The food was spectacular and the team was so professional.</blockquote>
+  <div class="testimonial-author">— Wanjiku M., Bride · Nairobi</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="section-tag" style="background:rgba(212,168,71,0.1);color:var(--gold);">Ready to Book?</div>
+  <h2>Let's Make Your <br>Event Delicious</h2>
+  <p>Talk to us today — get your free quote within minutes and lock in your date before it fills up.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20to%20see%20your%20catering%20menu." class="btn-menu" target="_blank">
+      🍽️ View Catering Menu
+    </a>
+    <a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20a%20free%20catering%20quote%20for%20my%20event." class="btn-outline" target="_blank">
+      Get a Free Quote →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Chef Link Catering Ltd</div>
+  <p>
+    Nairobi, Kenya<br>
+    <a href="tel:+254728054755">0728 054 755</a> &nbsp;·&nbsp;
+    <a href="https://wa.me/254728054755" target="_blank">WhatsApp Us</a>
+  </p>
+  <div class="footer-credit">Designed by Proof Creation</div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/254728054755?text=Hi!%20I%27d%20like%20to%20enquire%20about%20Chef%20Link%20Catering." class="float-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
